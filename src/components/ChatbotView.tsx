@@ -132,6 +132,9 @@ Still open:
   );
   const [showIntegrationMenu, setShowIntegrationMenu] = useState(false);
 
+  // Active View (chat | summary | assignments | meetings)
+  const [activeView, setActiveView] = useState<'chat' | 'summary' | 'assignments' | 'meetings'>('chat');
+
   // Input & State
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -477,6 +480,38 @@ Still open:
             </kbd>
           </button>
 
+          {/* Feature Nav */}
+          <div className="space-y-0.5 mb-4">
+            <span className="text-[11px] font-['GeistMono'] text-[#6a6b6c] uppercase tracking-wider px-2 block mb-1.5">
+              Features
+            </span>
+            {[
+              { id: 'summary' as const, label: 'Catch-Up Summary', icon: <Sparkles className="w-3.5 h-3.5" />, badge: null, color: '#ff6363' },
+              { id: 'assignments' as const, label: 'Assignments', icon: <CheckCircle2 className="w-3.5 h-3.5" />, badge: 4, color: '#59d499' },
+              { id: 'meetings' as const, label: 'Meetings', icon: <Users className="w-3.5 h-3.5" />, badge: 3, color: '#7B83EB' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveView(item.id)}
+                className={`w-full text-left px-2.5 py-2 rounded-[8px] text-[13px] flex items-center justify-between group transition-colors cursor-pointer ${
+                  activeView === item.id
+                    ? 'bg-[#181a20] text-[#ffffff] font-medium border border-[#2a2d36]'
+                    : 'text-[#9c9c9d] hover:bg-[#111317] hover:text-[#ffffff]'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span style={{ color: activeView === item.id ? item.color : undefined }}>{item.icon}</span>
+                  <span>{item.label}</span>
+                </div>
+                {item.badge !== null && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold" style={{ background: `${item.color}22`, color: item.color }}>
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
           {/* Recent Conversations List */}
           <div className="flex-1 overflow-y-auto space-y-1 pr-1">
             <span className="text-[11px] font-['GeistMono'] text-[#6a6b6c] uppercase tracking-wider px-2 block mb-1">
@@ -488,9 +523,10 @@ Still open:
                 onClick={() => {
                   setActiveThreadId(t.id);
                   setActiveIntegration(t.activeIntegration || 'slack');
+                  setActiveView('chat');
                 }}
                 className={`w-full text-left px-2.5 py-2 rounded-[8px] text-[13px] flex items-center justify-between group transition-colors cursor-pointer ${
-                  t.id === activeThreadId
+                  t.id === activeThreadId && activeView === 'chat'
                     ? 'bg-[#181a20] text-[#ffffff] font-medium border border-[#2a2d36]'
                     : 'text-[#9c9c9d] hover:bg-[#111317] hover:text-[#ffffff]'
                 }`}
@@ -502,6 +538,7 @@ Still open:
               </button>
             ))}
           </div>
+
 
           {/* Sidebar Footer: Connected Toolkits Status */}
           <div className="pt-3 border-t border-[#1c1d22] space-y-2">
@@ -549,9 +586,141 @@ Still open:
       </aside>
 
       {/* =========================================================================
-          MAIN CHAT STAGE: FOCUSED, SPACIOUS, IDENTICAL TO CLAUDE SCREENSHOT
+          FEATURE VIEWS: Summary / Assignments / Meetings
           ========================================================================= */}
-      <div className="flex-1 flex flex-col h-full overflow-hidden relative">
+      {activeView !== 'chat' && (
+        <div className="flex-1 flex flex-col h-full overflow-hidden">
+          {/* Feature Header */}
+          <header className="w-full px-6 py-4 flex items-center justify-between border-b border-[#1c1d22] bg-[#07080a]">
+            <div className="flex items-center gap-3">
+              {!isSidebarOpen && (
+                <button onClick={() => setIsSidebarOpen(true)} className="p-1.5 rounded-[6px] text-[#9c9c9d] hover:text-[#ffffff] hover:bg-[#14161b] transition-colors cursor-pointer">
+                  <PanelLeft className="w-4 h-4" />
+                </button>
+              )}
+              <span className="text-[14px] font-semibold text-[#ffffff]">
+                {activeView === 'summary' && '⚡ Catch-Up Summary'}
+                {activeView === 'assignments' && '✅ Assignments'}
+                {activeView === 'meetings' && '📅 Meetings'}
+              </span>
+              <span className="text-[11px] text-[#6a6b6c] font-['GeistMono']">AI-extracted from live workspace</span>
+            </div>
+            <button onClick={() => setActiveView('chat')} className="text-[12px] text-[#9c9c9d] hover:text-[#ffffff] px-3 py-1.5 rounded-[6px] hover:bg-[#14161b] border border-[#1c1d22] transition-colors cursor-pointer">
+              ← Back to Chat
+            </button>
+          </header>
+
+          <div className="flex-1 overflow-y-auto p-6">
+            {/* ── CATCH-UP SUMMARY VIEW ── */}
+            {activeView === 'summary' && (
+              <div className="max-w-2xl mx-auto space-y-4">
+                <p className="text-[13px] text-[#6a6b6c] font-['GeistMono']">Last synced: Today 2:16 PM · Source: #all-inmodel (Slack)</p>
+                {[
+                  { priority: 'URGENT', color: '#ff6363', bg: '#ff636315', border: '#ff636340', items: [
+                    { icon: '🔒', text: 'Security training deadline — this Friday. Action required before EOD.' },
+                  ]},
+                  { priority: 'ACTION NEEDED', color: '#ffb86c', bg: '#ffb86c15', border: '#ffb86c40', items: [
+                    { icon: '📈', text: 'September metrics ready — MRR +8%, 42 new customers. Review with leadership.' },
+                    { icon: '👋', text: 'New hires Ananya & Rohan start Monday — coordinate onboarding.' },
+                    { icon: '📅', text: 'Q4 kickoff Monday, Product demo Wednesday, Team social Friday.' },
+                  ]},
+                  { priority: 'FYI', color: '#59d499', bg: '#59d49915', border: '#59d49940', items: [
+                    { icon: '🎉', text: 'Kudos to @Priya for resolving the billing bug. No action needed.' },
+                    { icon: '📢', text: 'Welcome message posted in #all-inmodel.' },
+                  ]},
+                ].map((section) => (
+                  <div key={section.priority} className="rounded-[12px] border p-4 space-y-2.5" style={{ background: section.bg, borderColor: section.border }}>
+                    <span className="text-[11px] font-bold font-['GeistMono'] tracking-wider" style={{ color: section.color }}>{section.priority}</span>
+                    {section.items.map((item, i) => (
+                      <div key={i} className="flex items-start gap-2.5">
+                        <span className="text-lg leading-none mt-0.5">{item.icon}</span>
+                        <p className="text-[13px] text-[#cccccc] leading-relaxed">{item.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+                <button
+                  onClick={() => handleSend('Give me a full catch-up summary of all my workspace messages today')}
+                  className="w-full py-2.5 rounded-[10px] bg-[#ff6363]/15 border border-[#ff6363]/30 text-[#ff6363] text-[13px] font-medium hover:bg-[#ff6363]/25 transition-colors cursor-pointer"
+                >
+                  ⚡ Regenerate with live AI
+                </button>
+              </div>
+            )}
+
+            {/* ── ASSIGNMENTS VIEW ── */}
+            {activeView === 'assignments' && (
+              <div className="max-w-2xl mx-auto space-y-3">
+                <p className="text-[13px] text-[#6a6b6c] font-['GeistMono']">4 open assignments extracted from Slack · Notion · Teams</p>
+                {[
+                  { id: 1, task: 'Complete security training', source: 'Slack · #all-inmodel', due: 'Due: Friday', priority: 'High', color: '#ff6363', done: false },
+                  { id: 2, task: 'Prepare onboarding plan for Ananya & Rohan', source: 'Slack · #all-inmodel', due: 'Due: Monday', priority: 'Medium', color: '#ffb86c', done: false },
+                  { id: 3, task: 'Attend Q4 kickoff', source: 'Slack · #all-inmodel', due: 'Monday 10 AM', priority: 'Medium', color: '#ffb86c', done: false },
+                  { id: 4, task: 'Review September metrics with leadership', source: 'Slack · #all-inmodel', due: 'This week', priority: 'Low', color: '#59d499', done: false },
+                ].map((item) => (
+                  <div key={item.id} className="flex items-center gap-3 p-4 rounded-[10px] bg-[#0c0d10] border border-[#1c1d22] hover:border-[#2a2d36] transition-colors group">
+                    <div className="w-4 h-4 rounded-full border-2 shrink-0 mt-0.5" style={{ borderColor: item.color }} />
+                    <div className="flex-1">
+                      <p className="text-[13px] text-[#ffffff] font-medium">{item.task}</p>
+                      <p className="text-[11px] text-[#6a6b6c] font-['GeistMono'] mt-0.5">{item.source} · {item.due}</p>
+                    </div>
+                    <span className="text-[10px] px-2 py-0.5 rounded-full font-bold font-['GeistMono']" style={{ background: `${item.color}22`, color: item.color }}>
+                      {item.priority}
+                    </span>
+                  </div>
+                ))}
+                <button
+                  onClick={() => { setActiveView('chat'); handleSend('List all my assignments and action items from today\'s messages'); }}
+                  className="w-full py-2.5 rounded-[10px] bg-[#59d499]/10 border border-[#59d499]/30 text-[#59d499] text-[13px] font-medium hover:bg-[#59d499]/20 transition-colors cursor-pointer"
+                >
+                  ⚡ Ask AI to find more assignments
+                </button>
+              </div>
+            )}
+
+            {/* ── MEETINGS VIEW ── */}
+            {activeView === 'meetings' && (
+              <div className="max-w-2xl mx-auto space-y-3">
+                <p className="text-[13px] text-[#6a6b6c] font-['GeistMono']">3 upcoming meetings extracted from workspace messages</p>
+                {[
+                  { title: 'Q4 Kickoff', day: 'Monday', time: '10:00 AM', attendees: 'All team', source: 'Slack · #all-inmodel', color: '#7B83EB', icon: '🚀' },
+                  { title: 'Product Demo', day: 'Wednesday', time: '2:00 PM', attendees: 'Product + Sales', source: 'Slack · #all-inmodel', color: '#ffb86c', icon: '🎯' },
+                  { title: 'Team Social', day: 'Friday', time: '5:00 PM', attendees: 'All team', source: 'Slack · #all-inmodel', color: '#59d499', icon: '🎉' },
+                ].map((m, i) => (
+                  <div key={i} className="p-4 rounded-[12px] bg-[#0c0d10] border border-[#1c1d22] hover:border-[#2a2d36] transition-colors">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xl">{m.icon}</span>
+                        <span className="text-[14px] font-semibold text-[#ffffff]">{m.title}</span>
+                      </div>
+                      <span className="text-[11px] px-2 py-0.5 rounded-full font-['GeistMono']" style={{ background: `${m.color}22`, color: m.color }}>
+                        {m.day}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-4 text-[12px] text-[#6a6b6c] font-['GeistMono']">
+                      <span>🕐 {m.time}</span>
+                      <span>👥 {m.attendees}</span>
+                      <span>📌 {m.source}</span>
+                    </div>
+                  </div>
+                ))}
+                <button
+                  onClick={() => { setActiveView('chat'); handleSend('What meetings do I have this week based on my workspace messages?'); }}
+                  className="w-full py-2.5 rounded-[10px] bg-[#7B83EB]/10 border border-[#7B83EB]/30 text-[#7B83EB] text-[13px] font-medium hover:bg-[#7B83EB]/20 transition-colors cursor-pointer"
+                >
+                  ⚡ Ask AI to scan for more meetings
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          MAIN CHAT STAGE: shown only when activeView === 'chat'
+          ========================================================================= */}
+      {activeView === 'chat' && <div className="flex-1 flex flex-col h-full overflow-hidden relative">
+
         {/* Top Navbar */}
         <header className="w-full px-4 sm:px-6 py-3 flex items-center justify-between border-b border-[#1c1d22] bg-[#07080a] z-20">
           <div className="flex items-center gap-3">
@@ -1079,7 +1248,7 @@ Still open:
             Claude is AI and can make mistakes. Connected to live workspace channels.
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 };
