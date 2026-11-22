@@ -1,6 +1,8 @@
 # CatchUp: Intelligent Communication Triage System
 
-**IEEE Computational Intelligence Society | BMSIT&M Hackathon 2026**  
+**Software Engineering CCA Project • Continuous Comprehensive Assessment**  
+**Course Outcomes:** CO1, CO3, CO5 | **UN SDG Mapping:** SDG 9 (Industry, Innovation & Infrastructure)  
+*IEEE Computational Intelligence Society | BMSIT&M Hackathon 2026*  
 *A high-throughput, local-first intelligence engine engineered to resolve communication overload across enterprise collaboration channels.*
 
 [![React](https://img.shields.io/badge/React-19.0-black.svg?style=flat&logo=react)](https://react.dev)
@@ -8,9 +10,26 @@
 [![Vite](https://img.shields.io/badge/Vite-6.0-black.svg?style=flat&logo=vite)](https://vitejs.dev)
 [![Groq LPU](https://img.shields.io/badge/Groq-LPU_Inference-black.svg)](https://groq.com)
 [![Ollama](https://img.shields.io/badge/Ollama-100%25_Local_BYOM-black.svg?logo=ollama)](https://ollama.com)
-[![Vitest](https://img.shields.io/badge/Tests-26_Passed-black.svg)](https://vitest.dev)
+[![Vitest](https://img.shields.io/badge/Tests-31_Passed-brightgreen.svg)](https://vitest.dev)
 [![Prompt Blueprint](https://img.shields.io/badge/Blueprint-PROMPT.MD-black.svg)](PROMPT.MD)
+[![CCA Report](https://img.shields.io/badge/CCA_Report-report%2F-blue.svg)](report/CCA_FINAL_PROJECT_REPORT.md)
 [![License](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+
+---
+
+## 📚 Academic Assessment Deliverables (CCA Guidelines)
+
+In strict accordance with the **Software Engineering CCA Team Project Presentation Rubric (20 Marks)**, all project stages and deliverables are documented and structured:
+
+| Stage | Academic Deliverable | Folder / File Location | Evaluation Criterion |
+| :--- | :--- | :--- | :--- |
+| **Stage 1: Scope & Specs** | Software Requirements Specification (SRS), Problem Statement, Stakeholders | [`requirements/SRS.md`](./requirements/SRS.md) | Problem clarity, functional/non-functional completeness |
+| **Stage 2: Process Model** | Agile Scrum + Prototyping Justification & Sprint Cycles | [`planning/PROCESS_MODEL.md`](./planning/PROCESS_MODEL.md) | Model selection & application (Criterion 1 - 4 Marks) |
+| **Stage 3: Project Plan** | Work Breakdown Structure (WBS), Schedule, RACI & Risk Register | [`planning/PROJECT_PLAN.md`](./planning/PROJECT_PLAN.md) | Planning, scheduling & risk control (Criterion 2 - 4 Marks) |
+| **Stage 4: Design Models** | DFD Level 0, 1, 2, Data Dictionary, UML Sequence & Architecture Diagram | [`diagrams/DESIGN_MODELS.md`](./diagrams/DESIGN_MODELS.md) | Software design & modeling (Criterion 3 - 3 Marks) |
+| **Stage 5: Repo & Versioning** | Git branch workflow, Conventional Commits, clean folder structure | Entire Repository / GitHub | Project tools & version control (Criterion 4 - 3 Marks) |
+| **Stage 6: Ethical Governance** | Ethical Risk Register, Privacy Minimization, Bias & IEEE Code of Ethics | [`report/ETHICAL_CONSIDERATIONS.md`](./report/ETHICAL_CONSIDERATIONS.md) | Ethical & professional considerations (Criterion 5 - 3 Marks) |
+| **Stage 7: Presentation & Report** | Comprehensive Final Report & Oral Demo Walkthrough Guide | [`report/CCA_FINAL_PROJECT_REPORT.md`](./report/CCA_FINAL_PROJECT_REPORT.md) & [`presentation/ORAL_DEMO_GUIDE.md`](./presentation/ORAL_DEMO_GUIDE.md) | Presentation & participation (Criterion 6 - 3 Marks) |
 
 ---
 

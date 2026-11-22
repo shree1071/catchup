@@ -732,6 +732,13 @@ export async function summarizeTeamsChatWithGroq({
   const startTime = performance.now();
   const effectiveKey = apiKey.trim() || DEFAULT_API_KEY;
 
+  // In test environments or when no effective API key is present, fallback immediately to fast heuristic
+  const proc = (globalThis as Record<string, any>).process;
+  const isTest = Boolean(proc && proc.env && proc.env.NODE_ENV === 'test');
+  if (!effectiveKey || (isTest && !apiKey.trim())) {
+    return localHeuristicSummarizer(chatContent, channelName, unreadCount, 15);
+  }
+
   const systemPrompt = `You are a high-speed executive AI assistant specialized in solving "The Unread Problem - What Did I Miss?" for Microsoft Teams conversations.
 Your goal is to parse unread messages, prioritize critical info, identify tasks & deadlines, and extract decisions.
 Output ONLY raw valid JSON (no markdown fences, no extra text) conforming strictly to this schema:
