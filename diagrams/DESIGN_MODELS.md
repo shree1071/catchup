@@ -122,6 +122,7 @@ flowchart TD
 ### 3. Transaction / UML Sequence Diagram
 
 #### Scenario: User Initiates "What Did I Miss?" Executive Triage (⌘U)
+##### A. Normal Execution Flow (Successful Triage via Cloud LPU)
 ```mermaid
 sequenceDiagram
     autonumber
@@ -129,34 +130,67 @@ sequenceDiagram
     participant UI as Frontend App (Hero / ⌘U Modal)
     participant Proxy as Serverless Proxy (/api/chat)
     participant Groq as Groq LPU Cloud Engine
-    participant Ollama as Local Ollama Daemon
     participant Composio as Composio MCP Gateway
     participant Slack as Enterprise Slack / Teams
 
+    Note over User,UI: State: IDLE -> FETCHING_WORKSPACE
     User->>UI: Clicks "Catch Up on Chats" / Presses ⌘U
     UI->>Composio: Request recent channel history (#all-inmodel)
     Composio->>Slack: Fetch messages via OAuth session
     Slack-->>Composio: Return 25 latest thread messages
     Composio-->>UI: Return message array
     
+    Note over UI: State: SANITIZING_PAYLOAD -> INFERENCE_PENDING
     UI->>UI: Sanitize text & construct prompt with system instructions
+    UI->>Proxy: POST /api/chat with messages & LPU model tag
+    Proxy->>Proxy: Enforce in-memory rate limit & origin check
+    Proxy->>Groq: Forward authenticated completion request
+    Groq-->>Proxy: Return JSON triage payload
+    Proxy-->>UI: Return 200 OK with TriageResult
     
-    alt Provider is 'groq' (Cloud Acceleration)
-        UI->>Proxy: POST /api/chat with messages & LPU model tag
-        Proxy->>Proxy: Enforce in-memory rate limit & origin check
-        Proxy->>Groq: Forward authenticated completion request
-        Groq-->>Proxy: Return JSON triage payload
-        Proxy-->>UI: Return 200 OK with TriageResult
-    else Provider is 'ollama' (Air-Gapped Local BYOM)
-        UI->>Ollama: POST http://localhost:11434/api/generate
-        Ollama-->>UI: Return local streaming inference
-    else Connectivity Failure / Offline
-        UI->>UI: Trigger heuristic rule-based triage fallback
-    end
-
+    Note over UI: State: PARSING_TRIAGE -> DISPLAYING_RESULTS
     UI->>UI: Parse JSON, render P0 badges, action items, and meetings
     UI-->>User: Display interactive Executive Triage Modal
 ```
+
+##### B. Alternative & Edge-Case Flows (Air-Gapped Local BYOM & Network Failure Fallback)
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as User / Team Lead
+    participant UI as Frontend App (Hero / ⌘U Modal)
+    participant Proxy as Serverless Proxy (/api/chat)
+    participant Ollama as Local Ollama Daemon (:11434)
+    participant Heuristic as Client Heuristic Engine
+
+    alt Path 1: Local Air-Gapped Mode (Ollama BYOM)
+        Note over User,UI: State: LOCAL_MODE_ACTIVE
+        User->>UI: Selects "Ollama (Llama 3.2 / DeepSeek R1)"
+        UI->>Ollama: POST http://localhost:11434/api/generate
+        Ollama-->>UI: Return local streaming inference
+        Note over UI: State: DISPLAYING_LOCAL_TRIAGE
+        UI-->>User: Display air-gapped summary with Zero-Egress badge
+    else Path 2: Network Outage / Cloud API Failure / Invalid JSON
+        Note over User,UI: State: CLOUD_ERROR_DETECTED
+        UI->>Proxy: POST /api/chat
+        Proxy-->>UI: 503 Service Unavailable / Rate Limit Exceeded
+        Note over UI: State: TRIGGERING_HEURISTIC_FAILOVER
+        UI->>Heuristic: Invoke localHeuristicSummarizer(chatContent)
+        Heuristic-->>UI: Return deterministic regex-parsed actions & P0 alerts
+        Note over UI: State: DISPLAYING_FALLBACK_RESULTS
+        UI-->>User: Display cached triage with "Offline Heuristic Mode" badge
+    end
+```
+
+#### Key State Transitions
+During the executive triage lifecycle, the system moves across these deterministic states:
+1. `IDLE`: User viewing workspace overview or landing page.
+2. `FETCHING_WORKSPACE`: Ingestion of recent message streams from Slack/Teams through Composio MCP.
+3. `SANITIZING_PAYLOAD`: Client-side scrubbing of authentication tokens, PII, and formatting into token-efficient context.
+4. `INFERENCE_PENDING`: Request dispatched to selected engine (Groq Cloud LPU or Ollama Local Daemon).
+5. `PARSING_TRIAGE`: Normalizing raw model completion into typed JSON schema (`TriageResult`).
+6. `TRIGGERING_HEURISTIC_FAILOVER`: Triggered automatically if cloud API fails, rate limit is struck, or network is disconnected.
+7. `DISPLAYING_RESULTS`: Active presentation in modal with urgent P0 badges, interactive checkboxes, and meeting agendas.
 
 ---
 

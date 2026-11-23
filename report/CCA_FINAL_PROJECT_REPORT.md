@@ -4,13 +4,24 @@
 **Assessment Type:** CCA – Team Activity | **Total Marks:** 20  
 **Course Outcomes (COs):** CO1 (Requirements & Models), CO3 (Software Design & Architecture), CO5 (Ethics, Professionalism & Standards)  
 **UN Sustainable Development Goal:** SDG 9 – Industry, Innovation, and Infrastructure  
+**Date of Submission:** November 2026  
+
+---
+
+### Team Information & Contributions
+| Team Member Name | USN / Student ID | Primary Role | Core Contributions |
+| :--- | :--- | :--- | :--- |
+| **Shreeharsha (Lead)** | Team Lead | Full-Stack & AI Systems Lead | System architecture, dual-engine AI pipeline (Groq + Ollama), Composio MCP integration, security headers & Vercel deployment. |
+| **Team Member 2** | Evaluator / Analyst | Systems Analyst & QA Lead | Requirements gathering (SRS), user persona modeling, Vitest test suite automation, and heuristic fallback validation. |
+| **Team Member 3** | Designer / Modeler | Software Architect & UX | DFD decomposition (Level 0, 1, 2), sequence diagram with state transitions, component architecture, and Raycast-style UI design. |
+| **Team Member 4** | Project / Ethics Lead | Scrum Master & Ethics Officer | Agile sprint planning (WBS, Gantt, RACI), ethical risk register (privacy, zero storage, bias mitigation), and presentation walkthrough. |
 
 ---
 
 ### Project Repository & Tracking Links
 - **GitHub Repository:** [https://github.com/shree1071/catchup](https://github.com/shree1071/catchup)
 - **Live Deployment:** [https://catchup22.vercel.app](https://catchup22.vercel.app)
-- **Project Tracking Board:** GitHub Projects / Trello Kanban Workflow
+- **Project Tracking Board:** [https://github.com/shree1071/catchup/projects](https://github.com/shree1071/catchup) (GitHub Projects / Trello Kanban Workflow)
 
 ---
 
