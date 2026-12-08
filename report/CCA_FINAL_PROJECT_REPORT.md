@@ -21,10 +21,10 @@ ON
 
 | Student Name | USN |
 | :--- | :--- |
-| **Shreeharsha** | `[Enter USN 1]` |
-| `[Student Name 2]` | `[Enter USN 2]` |
-| `[Student Name 3]` | `[Enter USN 3]` |
-| `[Student Name 4]` | `[Enter USN 4]` |
+| **Marella Venkata Deepak** | `1TD24CS154` |
+| **Mujawar Zaid Siraj** | `1TD24CS164` |
+| **Shreeharsha** | `1BY24CS269` |
+| **Ayush Gupta** | `1TE24CS079` |
 
 ---
 
@@ -59,9 +59,9 @@ ON
 
 ## Evaluation Sheet
 
-| Student Name | | Shreeharsha | `[Name 2]` | `[Name 3]` | `[Name 4]` |
+| Student Name | | Marella Venkata Deepak | Mujawar Zaid Siraj | Shreeharsha | Ayush Gupta |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Student USN** | | `[USN 1]` | `[USN 2]` | `[USN 3]` | `[USN 4]` |
+| **Student USN** | | `1TD24CS154` | `1TD24CS164` | `1BY24CS269` | `1TE24CS079` |
 | **Sl. No.** | **Criterion** | | | | |
 | 1 | Process Model Selection & Application | | | | |
 | 2 | Project Planning & Scheduling | | | | |
@@ -215,14 +215,14 @@ In fast-paced engineering, corporate, and academic teams, asynchronous messaging
 ### 4.2 Task Allocation
 | Task ID | Deliverable / Activity | Owner / Role | Duration | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **T-01** | Problem formulation, stakeholder analysis & SRS | Shreeharsha / Member 2 | 3 Days | Done |
-| **T-02** | Process model justification & WBS scheduling | Member 4 (Scrum Master) | 2 Days | Done |
-| **T-03** | DFD Level 0, 1, 2, Data Dictionary & UML Sequence | Member 3 (Architect) | 4 Days | Done |
+| **T-01** | Problem formulation, stakeholder analysis & SRS | Shreeharsha & Marella Venkata Deepak | 3 Days | Done |
+| **T-02** | Process model justification & WBS scheduling | Ayush Gupta (Scrum Master) | 2 Days | Done |
+| **T-03** | DFD Level 0, 1, 2, Data Dictionary & UML Sequence | Mujawar Zaid Siraj (Architect) | 4 Days | Done |
 | **T-04** | Composio MCP proxy & multi-account Slack connector | Shreeharsha (Lead) | 5 Days | Done |
 | **T-05** | Dual-engine AI pipeline (Groq + Ollama + Heuristic) | Shreeharsha (Lead) | 4 Days | Done |
-| **T-06** | Frontend Command UI, Feature Views & Markdown engine | Shreeharsha / Member 3 | 6 Days | Done |
-| **T-07** | Automated Vitest suite & security hardening | Member 2 (QA) / Lead | 4 Days | Done |
-| **T-08** | Ethical risk register, final CCA report & demo deck | Entire Team | 4 Days | Done |
+| **T-06** | Frontend Command UI, Feature Views & Markdown engine | Shreeharsha & Mujawar Zaid Siraj | 6 Days | Done |
+| **T-07** | Automated Vitest suite & security hardening | Marella Venkata Deepak (QA) | 4 Days | Done |
+| **T-08** | Ethical risk register, final CCA report & demo deck | All Team Members (Team 7) | 4 Days | Done |
 
 ### 4.3 Schedule (Gantt Chart)
 ```mermaid
@@ -437,12 +437,12 @@ sequenceDiagram
 - **Commit History:** Follows Conventional Commits (`feat:`, `fix:`, `perf:`, `docs:`, `refactor:`, `test:`), including key milestones `f01567a` (security headers), `a772e91` (rate limiting & 31 passing tests), `10ae78a` (multi-account Slack execution), `15136fa` (Summary/Assignments/Meetings views), and `4307004` / `df41012` (SEPM CCA deliverables).
 - **Automated Verification:** `bunx tsc -b` passes cleanly; `bun test` executes **31 tests across 8 files (`322 expect()` assertions) with 0 failures**.
 
-| Team Member | Role | Documented Evidence & Ownership |
+| Team Member (USN) | Role | Documented Evidence & Ownership |
 | :--- | :--- | :--- |
-| **Shreeharsha** | Team Lead & Full-Stack AI Engineer | Git commits (`shree1071`), serverless proxies, Groq/Ollama engine, UI implementation |
-| `[Student Name 2]` | Systems Analyst & QA Lead | SRS requirements, test scenario validation, heuristic fallback verification |
-| `[Student Name 3]` | Software Architect & UX Modeler | DFD Level 0–2, Data Dictionary, UML Sequence diagrams, layered architecture |
-| `[Student Name 4]` | Scrum Master & Ethics Officer | WBS, Gantt schedule, Risk Register, Ethical Governance & presentation guide |
+| **Marella Venkata Deepak** (`1TD24CS154`) | Systems Analyst & QA Lead | SRS requirements, test scenario validation, heuristic fallback verification |
+| **Mujawar Zaid Siraj** (`1TD24CS164`) | Software Architect & UX Modeler | DFD Level 0–2, Data Dictionary, UML Sequence diagrams, layered architecture |
+| **Shreeharsha** (`1BY24CS269`) | Team Lead & Full-Stack AI Engineer | Git commits (`shree1071`), serverless proxies, Groq/Ollama engine, UI implementation |
+| **Ayush Gupta** (`1TE24CS079`) | Scrum Master & Ethics Officer | WBS, Gantt schedule, Risk Register, Ethical Governance & presentation guide |
 
 ---
 
