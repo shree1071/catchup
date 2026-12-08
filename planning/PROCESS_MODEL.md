@@ -1,5 +1,6 @@
 # Stage 2: Software Process Model Selection and Justification
-**Course:** Software Engineering — Continuous Comprehensive Assessment (CCA)  
+**Course:** Software Engineering and Project Management (BCS501) — 2026-27 (Odd Sem)  
+**Institution:** BMS Institute of Technology & Management, Bengaluru  
 **Project:** CatchUp — Intelligent Communication Triage System
 
 ---
@@ -48,7 +49,7 @@ For the engineering and development of CatchUp, the team selected an **Agile Scr
 ### 4. Sprint Iterations Summary
 
 - **Sprint 1 (Architecture & Foundation):**
-  - Project setup: Vite 6, React 19, TypeScript strict mode, Bun.
+  - Project setup: Vite 8, React 19, TypeScript strict mode, Bun.
   - Setup core design tokens, dark command-center theme, and Raycast-style landing page.
 - **Sprint 2 (Workspace Connectors & Composio MCP):**
   - Ingestion layer for Slack channels (`#all-inmodel`, `#inmodel-sales-deals`, etc.).

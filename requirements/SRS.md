@@ -1,6 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Project: CatchUp — Intelligent Communication Triage System
-**Course:** Software Engineering — Continuous Comprehensive Assessment (CCA)  
+**Course:** Software Engineering and Project Management (BCS501) — 2026-27 (Odd Sem)  
+**Institution:** BMS Institute of Technology & Management, Bengaluru  
 **CO Mapping:** CO1, CO3, CO5 | **SDG Mapping:** SDG 9 (Industry, Innovation & Infrastructure)  
 **Repository:** [github.com/shree1071/catchup](https://github.com/shree1071/catchup)
 
@@ -58,10 +59,10 @@ In fast-paced modern engineering, corporate, and open-source teams, asynchronous
   2. For local privacy mode, Ollama is locally installed and running at `http://localhost:11434` with an open-weight model (e.g., `llama3.2`, `deepseek-r1:8b`).
   3. API keys for Groq and Composio are provided through secure environment variables (`.env`).
 - **Dependencies:**
-  1. React 19, TypeScript 5.7, Vite 6, Tailwind CSS v4.
+  1. React 19.2, TypeScript 6.0, Vite 8.3, Tailwind CSS v4.3.
   2. Bun runtime and package manager.
   3. Composio MCP for workspace tool invocation.
-  4. Groq SDK & Ollama REST API.
+  4. Groq REST API & Ollama local REST API.
 
 ---
 
@@ -69,7 +70,7 @@ In fast-paced modern engineering, corporate, and open-source teams, asynchronous
 
 #### 6.1 Functional Requirements (FR)
 - **FR-01: Workspace Authentication & Ingestion:** The system shall authenticate with collaboration tools (Slack, Teams, Notion) via OAuth 2.0 / MCP and ingest recent message histories securely.
-- **FR-02: Urgency & Sentiment Triage:** The system shall analyze messages and classify conversations into urgency levels: `URGENT` (P0), `ATTENTION` (P1), and `LOW` (P2).
+- **FR-02: Urgency & Sentiment Triage:** The system shall analyze messages and classify conversations into urgency levels: `P0 - Critical`, `P1 - High`, `P2 - Moderate`, and `P3 - Low`.
 - **FR-03: Action Item Extraction:** The system shall parse conversational text to identify discrete action items, assignees, and deadlines.
 - **FR-04: Meeting Schedule Extraction:** The system shall detect proposed and scheduled meeting times, attendees, and topics, rendering them in a dedicated calendar agenda view.
 - **FR-05: Dual AI Engine Switching:** The system shall allow real-time runtime toggling between Groq Cloud LPU inference and Local Ollama BYOM execution without page refresh.

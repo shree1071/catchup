@@ -1,13 +1,12 @@
 # CatchUp: Intelligent Communication Triage System
 
-**Software Engineering CCA Project • Continuous Comprehensive Assessment**  
-**Course Outcomes:** CO1, CO3, CO5 | **UN SDG Mapping:** SDG 9 (Industry, Innovation & Infrastructure)  
-*IEEE Computational Intelligence Society | BMSIT&M Hackathon 2026*  
+**Software Engineering and Project Management (BCS501) • 2026–27 (Odd Sem)**  
+**BMS Institute of Technology & Management, Bengaluru** • **COs:** CO1, CO3, CO5 • **SDG 9**  
 *A high-throughput, local-first intelligence engine engineered to resolve communication overload across enterprise collaboration channels.*
 
-[![React](https://img.shields.io/badge/React-19.0-black.svg?style=flat&logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-black.svg?style=flat&logo=typescript)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-6.0-black.svg?style=flat&logo=vite)](https://vitejs.dev)
+[![React](https://img.shields.io/badge/React-19.2-black.svg?style=flat&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-black.svg?style=flat&logo=typescript)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8.3-black.svg?style=flat&logo=vite)](https://vitejs.dev)
 [![Groq LPU](https://img.shields.io/badge/Groq-LPU_Inference-black.svg)](https://groq.com)
 [![Ollama](https://img.shields.io/badge/Ollama-100%25_Local_BYOM-black.svg?logo=ollama)](https://ollama.com)
 [![Vitest](https://img.shields.io/badge/Tests-31_Passed-brightgreen.svg)](https://vitest.dev)

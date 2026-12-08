@@ -1,5 +1,6 @@
 # Oral Demonstration & Presentation Walkthrough Guide
-**Course:** Software Engineering — Continuous Comprehensive Assessment (CCA)  
+**Course:** Software Engineering and Project Management (BCS501) — 2026-27 (Odd Sem)  
+**Institution:** BMS Institute of Technology & Management, Bengaluru  
 **Project:** CatchUp — Intelligent Communication Triage System  
 **Presentation Time:** 10–12 Minutes + Q&A
 
