@@ -32,12 +32,12 @@ ON
 
 | |
 | :---: |
-| **`[Course Coordinator Name]`** |
-| `[Designation]` |
+| **`Prof. Chandana D M.`** |
+| `Course Faculty – BCS501` |
 | Department of CSE |
 | BMSIT&M, Bengaluru–560 119 |
 
-**2026–2027**
+**Semester / Section:** 5th Sem 'O' (Division-5) | **2026–2027**
 
 </div>
 
