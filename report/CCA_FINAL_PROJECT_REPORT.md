@@ -10,7 +10,7 @@
 
 ### CCA REPORT
 ON
-### **“CatchUp: Intelligent Communication Triage System”**
+### **“SignalBrief: Privacy-First Dual-Engine Communication Intelligence & Triage System”**
 
 **2026–27 (Odd Sem)**  
 **SOFTWARE ENGINEERING AND PROJECT MANAGEMENT (BCS501)**
@@ -201,7 +201,7 @@ In fast-paced engineering, corporate, and academic teams, asynchronous messaging
 
 ### 4.1 Work Breakdown Structure (WBS)
 ```
-1.0 CatchUp AI System Development
+1.0 SignalBrief AI System Development
 ├── 1.1 Requirements Engineering & Scope Definition (SRS, Stakeholders, FR/NFR)
 ├── 1.2 System Architecture & Design (DFD L0/L1/L2, Data Dictionary, Sequence, Layered Arch)
 ├── 1.3 Core Engineering & Implementation
@@ -227,7 +227,7 @@ In fast-paced engineering, corporate, and academic teams, asynchronous messaging
 ### 4.3 Schedule (Gantt Chart)
 ```mermaid
 gantt
-    title CatchUp Development Schedule (BCS501 CCA)
+    title SignalBrief Development Schedule (BCS501 CCA)
     dateFormat  YYYY-MM-DD
     section Planning & Requirements
     Problem Definition & SRS            :done,    s1, 2026-10-01, 2026-10-05
@@ -293,7 +293,7 @@ flowchart TD
     GroqEngine([Groq LPU Cloud])
     OllamaEngine([Ollama Local Daemon])
 
-    subgraph CatchUp System Boundary
+    subgraph SignalBrief System Boundary
         P1[1.0 Workspace Ingestion & OAuth Orchestrator]
         P2[2.0 Message Preprocessing & Context Builder]
         P3[3.0 AI Inference Router & Prompt Builder]
@@ -460,14 +460,14 @@ sequenceDiagram
 | **Intellectual Property** | Unattributed third-party libraries or assets. | Licensing conflicts. | All open-source dependencies (`React`, `Tailwind CSS`, `Lucide`, `Three.js`, `Vite`, `Vitest`) tracked transparently in `package.json`. |
 
 ### 7.2 Professional Accountability
-The team follows the **ACM/IEEE Software Engineering Code of Ethics**, ensuring human-in-the-loop transparency (*CatchUp assists decisions rather than executing unverified actions*), honest limitation reporting, and collaborative attribution.
+The team follows the **ACM/IEEE Software Engineering Code of Ethics**, ensuring human-in-the-loop transparency (*SignalBrief assists decisions rather than executing unverified actions*), honest limitation reporting, and collaborative attribution.
 
 ---
 
 ## 8. Conclusion and References
 
 ### 8.1 Summary
-CatchUp demonstrates how software engineering principles—iterative Scrum planning, balanced DFD and sequence modeling, strict TypeScript contracts, automated security testing, and ethical local-first design—combine to solve workplace communication overload without sacrificing enterprise privacy.
+SignalBrief demonstrates how software engineering principles—iterative Scrum planning, balanced DFD and sequence modeling, strict TypeScript contracts, automated security testing, and ethical local-first design—combine to solve workplace communication overload without sacrificing enterprise privacy.
 
 ### 8.2 Limitations
 1. **Volatile Session Persistence:** Intentionally omits a persistent cloud database; closing the browser session clears temporary summary caches.
