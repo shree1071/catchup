@@ -124,9 +124,17 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             <div className="font-medium text-[#ffffff] mb-3">Community</div>
             <ul className="space-y-2 text-[#9c9c9d]">
-              <li className="flex items-center gap-2 hover:text-[#ffffff] cursor-pointer">
-                <Globe className="w-4 h-4 text-[#6a6b6c]" />
-                <span>GitHub Repository</span>
+              <li>
+                <a
+                  href="https://github.com/shree1071/catchup"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="CatchUp GitHub repository (opens in new tab)"
+                  className="flex items-center gap-2 hover:text-[#ffffff] transition-colors"
+                >
+                  <Globe className="w-4 h-4 text-[#6a6b6c]" />
+                  <span>GitHub Repository</span>
+                </a>
               </li>
               <li className="flex items-center gap-2 hover:text-[#ffffff] cursor-pointer">
                 <Discord className="w-4 h-4 text-[#6a6b6c]" />
