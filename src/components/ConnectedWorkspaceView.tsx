@@ -1230,6 +1230,7 @@ CRITICAL: Use ONLY the actual facts, channels, users, and content from the messa
               </div>
 
               <button
+                aria-label="Close digest"
                 onClick={() => setActiveDigestModal(null)}
                 className="w-8 h-8 rounded-[8px] bg-[#111214] hover:bg-[#1f2024] border border-[#2f3031] flex items-center justify-center text-[#9c9c9d] hover:text-[#ffffff] transition-colors cursor-pointer"
               >

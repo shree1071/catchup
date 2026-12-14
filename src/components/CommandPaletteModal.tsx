@@ -93,6 +93,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           />
           {searchTerm && (
             <button
+              aria-label="Clear search"
               onClick={() => setSearchTerm('')}
               className="p-1 text-[#6a6b6c] hover:text-[#ffffff] mr-2"
             >
