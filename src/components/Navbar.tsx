@@ -95,6 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </a>
 
           <button
+            aria-current={_activeView === 'chat' ? 'page' : undefined}
             onClick={() => onNavigateView('chat')}
             className={`font-['Inter'] text-[13px] font-medium transition-colors duration-150 cursor-pointer flex items-center gap-1.5 ${
               _activeView === 'chat' ? 'text-[#ff6363]' : 'text-[#9c9c9d] hover:text-[#ffffff]'
@@ -118,6 +119,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onOpenCommandPalette}
+            aria-label="Open command palette"
+            aria-keyshortcuts="Meta+K"
             className="flex items-center gap-1.5 bg-[#111214] hover:bg-[#1b1c1e] text-[#9c9c9d] hover:text-[#ffffff] border border-[#363739] font-['Inter'] text-[12px] font-medium px-3 py-1.5 rounded-[8px] transition-all cursor-pointer"
           >
             <span>⌘K</span>
