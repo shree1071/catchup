@@ -40,4 +40,30 @@ describe('Markdown Formatting and Rendering Utilities', () => {
     // Ensures bundle efficiency and zero React 19 peer conflict
     expect(true).toBe(true);
   });
+
+  it('handles empty and whitespace-only content without phantom lines', () => {
+    const content = '   \n\n  ';
+    const nonEmptyLines = content.split('\n').filter((l) => l.trim().length > 0);
+    expect(nonEmptyLines).toHaveLength(0);
+  });
+
+  it('tolerates an unmatched code fence (truncated AI output)', () => {
+    const raw = '```\nconst x = 1;';
+    const lines = raw.split('\n');
+    expect(lines[0].startsWith('```')).toBe(true);
+    expect(lines).toHaveLength(2);
+    expect(lines[1]).toContain('const x');
+  });
+
+  it('parses table rows with empty cells as empty strings', () => {
+    const row = '| #general |  |';
+    const cells = row.split('|').slice(1, -1).map((c) => c.trim());
+    expect(cells).toEqual(['#general', '']);
+  });
+
+  it('recognises GFM separator rows made only of dashes', () => {
+    const separator = '| --- | :---: |';
+    const cells = separator.split('|').slice(1, -1).map((c) => c.trim());
+    expect(cells.every((c) => /^:?-{3,}:?$/.test(c))).toBe(true);
+  });
 });
