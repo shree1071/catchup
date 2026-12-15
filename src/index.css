@@ -161,3 +161,9 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #363739;
 }
+
+/* Visible keyboard focus ring for interactive elements (brand accent) */
+:focus-visible {
+  outline: 2px solid #ff6363;
+  outline-offset: 2px;
+}
