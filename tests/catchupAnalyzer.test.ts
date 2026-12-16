@@ -62,4 +62,67 @@ describe('CatchUp Teams Chat Analyzer (summarizeTeamsChatWithGroq)', () => {
     expect(summary.channelName).toBe('Random / Watercooler');
     expect(summary.urgencyLevel).toMatch(/P2 - Moderate|P3 - Low/);
   });
+
+  it('should extract decisions, mentions, deadlines, and assignees via the local heuristic', async () => {
+    const releaseChat = `
+[09:00 AM] Priya: Decision: we will ship the beta on Friday.
+[09:05 AM] Rahul: @You please review the release checklist before 5 PM today.
+    `.trim();
+
+    const summary = await summarizeTeamsChatWithGroq({
+      chatContent: releaseChat,
+      channelName: 'Release Prep',
+      unreadCount: 2,
+      apiKey: '',
+      provider: 'local',
+    });
+
+    expect(summary.providerUsed).toBe('local');
+    expect(summary.isLocalFallback).toBe(true);
+    expect(summary.modelUsed).toBe('heuristic-regex');
+    expect(summary.totalMessages).toBe(2);
+    expect(summary.participants).toEqual(expect.arrayContaining(['Priya', 'Rahul']));
+    expect(summary.decisions.some((d) => d.includes('ship the beta'))).toBe(true);
+    expect(summary.missedMentions).toHaveLength(1);
+    expect(summary.missedMentions[0]?.author).toBe('Rahul');
+    expect(summary.deadlines.length).toBeGreaterThanOrEqual(1);
+    expect(summary.actionItems.some((a) => a.assignee === 'You')).toBe(true);
+    expect(summary.urgencyLevel).toBe('P1 - High');
+  });
+
+  it('should fall back to P3-Low with the aligned-decision note for an empty chat', async () => {
+    const summary = await summarizeTeamsChatWithGroq({
+      chatContent: '',
+      channelName: 'Empty Channel',
+      unreadCount: 0,
+      apiKey: '',
+      provider: 'local',
+    });
+
+    expect(summary.totalMessages).toBe(0);
+    expect(summary.urgencyLevel).toBe('P3 - Low');
+    expect(summary.actionItems).toHaveLength(0);
+    expect(summary.missedMentions).toHaveLength(0);
+    expect(summary.decisions).toEqual(['Team aligned on active sprint milestones.']);
+  });
+
+  it('should stay P3-Low with no action items for a peaceful watercooler chat', async () => {
+    const calmChat = `
+[10:00 AM] Sam: Morning everyone, standup moved to 11.
+[10:01 AM] Lee: Sounds good, see you there.
+    `.trim();
+
+    const summary = await summarizeTeamsChatWithGroq({
+      chatContent: calmChat,
+      channelName: 'Watercooler',
+      unreadCount: 2,
+      apiKey: '',
+      provider: 'local',
+    });
+
+    expect(summary.urgencyLevel).toBe('P3 - Low');
+    expect(summary.actionItems).toHaveLength(0);
+    expect(summary.missedMentions).toHaveLength(0);
+    expect(summary.deadlines).toHaveLength(0);
+  });
 });
