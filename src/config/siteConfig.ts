@@ -287,7 +287,7 @@ export const defaultSiteConfig: SiteConfig = {
       subtitle: "Compile project architecture, problem solution & demo links",
       category: "Commands",
       icon: "FileText",
-      shortcut: "⌘P",
+      shortcut: "⌘E",
       actionText: "Export",
     },
   ],

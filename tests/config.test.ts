@@ -49,4 +49,25 @@ describe('Site Configuration & Presets (siteConfig.ts)', () => {
       expect(ext.installs).toBeTruthy();
     });
   });
+
+  it('should keep feature, command, and extension ids/names unique (React keys)', () => {
+    const featureIds = defaultSiteConfig.features.map((f) => f.id);
+    expect(new Set(featureIds).size).toBe(featureIds.length);
+
+    const commandIds = defaultSiteConfig.commands.map((c) => c.id);
+    expect(new Set(commandIds).size).toBe(commandIds.length);
+
+    const extensionNames = defaultSiteConfig.extensions.map((e) => e.name);
+    expect(new Set(extensionNames).size).toBe(extensionNames.length);
+  });
+
+  it('should not bind the same keyboard shortcut to two palette commands', () => {
+    const shortcuts = defaultSiteConfig.commands
+      .map((c) => c.shortcut)
+      .filter((s) => Boolean(s));
+    expect(new Set(shortcuts).size).toBe(shortcuts.length);
+    shortcuts.forEach((shortcut) => {
+      expect(shortcut).toMatch(/^[⌘⌃⌥⇧]+\S$/);
+    });
+  });
 });
