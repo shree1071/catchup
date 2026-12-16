@@ -120,6 +120,7 @@ export const ZapierMcpModal: React.FC<ZapierMcpModalProps> = ({
 
           <button
             onClick={onClose}
+            aria-label="Close Zapier MCP catalog"
             className="p-1.5 rounded-[6px] text-[#6a6b6c] hover:text-[#ffffff] hover:bg-[#111214] transition-colors"
           >
             <X className="w-5 h-5" />

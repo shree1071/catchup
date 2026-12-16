@@ -118,6 +118,7 @@ export const defaultSiteConfig: SiteConfig = {
             </div>
             <button
               onClick={onClose}
+              aria-label="Close customizer drawer"
               className="p-1 text-[#6a6b6c] hover:text-[#ffffff] rounded hover:bg-[#111214]"
             >
               <X className="w-5 h-5" />

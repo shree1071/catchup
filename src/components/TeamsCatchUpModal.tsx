@@ -318,6 +318,7 @@ export const TeamsCatchUpModal: React.FC<TeamsCatchUpModalProps> = ({
 
             <button
               onClick={onClose}
+              aria-label="Close Teams catch-up"
               className="w-7 h-7 rounded-[6px] hover:bg-[#1b1c1e] text-[#9c9c9d] hover:text-[#ffffff] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
