@@ -9,7 +9,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8.3-black.svg?style=flat&logo=vite)](https://vitejs.dev)
 [![Groq LPU](https://img.shields.io/badge/Groq-LPU_Inference-black.svg)](https://groq.com)
 [![Ollama](https://img.shields.io/badge/Ollama-100%25_Local_BYOM-black.svg?logo=ollama)](https://ollama.com)
-[![Vitest](https://img.shields.io/badge/Tests-31_Passed-brightgreen.svg)](https://vitest.dev)
+[![Vitest](https://img.shields.io/badge/Tests-150_Passed-brightgreen.svg)](https://vitest.dev)
 [![Prompt Blueprint](https://img.shields.io/badge/Blueprint-PROMPT.MD-black.svg)](PROMPT.MD)
 [![CCA Report](https://img.shields.io/badge/CCA_Report-report%2F-blue.svg)](report/CCA_FINAL_PROJECT_REPORT.md)
 [![License](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
@@ -367,3 +367,25 @@ Following the ProtocolX / ColX Engineering Challenge criteria, CatchUp AI implem
 ## 15. License
 
 Distributed under the terms of the MIT License. Copyright 2026 CatchUp Development Team.
+
+---
+
+## Offline Triage Engine (src/lib)
+
+CatchUp includes a deterministic, dependency-free TypeScript engine for local conversation triage. See [docs/ENGINE.md](./docs/ENGINE.md) for the full module reference and examples.
+
+| Module | Purpose |
+| --- | --- |
+| conversationParser.ts | Multi-platform chat export parsing and statistics |
+| heuristicTriage.ts | Rule-based extraction of actions, decisions, mentions, deadlines and urgency signals |
+| priorityScoring.ts | Explainable P0–P3 scoring with weighted factors and time decay |
+| 	hreadAnalysis.ts | Thread grouping, response latency percentiles and open-question detection |
+| deadlineParser.ts | Natural-language deadlines converted into timestamps and urgency buckets |
+| ctionItemStore.ts | Action-item lifecycle, deduplication, transitions and assignee stats |
+| searchEngine.ts | In-memory BM25 search with filters, phrases and highlighting |
+| 	eamAnalytics.ts | Participation balance, burst detection, after-hours load and team health score |
+| digestBuilder.ts | Markdown, plain-text, JSON, Slack and notification digests |
+| exportFormats.ts | CSV, iCalendar (.ics), Slack Block Kit and checklist exports |
+| localStore.ts | Versioned local storage with migrations, TTL and snapshot backup |
+
+Run the engine test suites with `npx vitest run`.
